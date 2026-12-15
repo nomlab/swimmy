@@ -16,7 +16,9 @@ class SlackSocketModeBot::SimpleWebSocket
     begin
       io = TCPSocket.new(uri.host, uri.port || 443)
       @io = OpenSSL::SSL::SSLSocket.new(io, ctx)
+      @io.hostname = uri.host
       @io.connect
+      @io.post_connection_check(uri.host)
     # rescue Socket::ResolutionError
     rescue SocketError
       sleep 1
